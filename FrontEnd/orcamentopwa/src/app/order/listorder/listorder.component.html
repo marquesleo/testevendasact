@@ -1,0 +1,21 @@
+<h1>Orders</h1>
+<a routerLink="add" class="btn btn-xs btn-success" style="margin-right: 10px;">+ Add</a>
+
+ <mat-tab-group>
+  <mat-tab label="orders">
+   <app-table
+      [data]="orders"
+      [columns]="[
+        { header: 'N.Venda', field: 'sellNumber', width: '5%' },
+        { header: 'Dt.Venda', field: 'orderDate', width: '5%', pipe: 'date', pipeArgs: 'dd/MM/yyyy' },
+        { header: 'Status', field: 'status', width: '15%' },
+        { header: 'Cliente', field: 'clientName', width: '15%' },
+        { header: 'Filial', field: 'branchName', width: '20%' },
+        { header: 'Total', field: 'total', width: '10%',pipe: 'currency', pipeArgs: ['BRL', 'symbol', '1.2-2']  }
+      ]"
+      [busy]="busy"
+      [currentPage]="paginaAtual"
+      [itemsPerPage]="15"></app-table>
+  </mat-tab>
+ </mat-tab-group>
+

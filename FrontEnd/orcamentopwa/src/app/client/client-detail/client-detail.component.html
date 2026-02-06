@@ -1,0 +1,63 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-body">
+      
+      <!-- Linha de data de lançamento -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>Name:</strong>
+        </div>
+        <div class="col-sm-4 text-start">
+          {{ client?.name }}
+        </div>
+      </div>
+
+      <!-- Linha de histórico -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>CPF:</strong>
+        </div>
+        <div class="col-sm-8 text-start espaco-no-texto">
+          {{ client?.cpf }}
+        </div>
+      </div>
+
+      <!-- Linha de categoria -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>E-mail:</strong>
+        </div>
+        <div class="col-sm-4 text-start espaco-no-texto">
+          {{ client?.email }}
+        </div>
+      </div>
+
+      <!-- Linha de subcategoria -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>Phone:</strong>
+        </div>
+        <div class="col-sm-4 text-start espaco-no-texto">
+          {{ client?.phone }}
+        </div>
+      </div>
+          
+
+      <!-- Botões de ação -->
+      <div class="row mt-4">
+        <div class="col-sm-2 offset-sm-2">
+          <button (click)="OpenDialog(client.id)" class="btn btn-sm btn-danger" [disabled]="client?.isDeleting">
+            <span *ngIf="client?.isDeleting" class="spinner-border spinner-border-sm"></span>
+            <span *ngIf="!client?.isDeleting">Delete</span>
+          </button>
+        </div>
+        <div class="col-sm-2">
+          <a routerLink="../../edit/{{ client?.id }}" class="btn btn-sm btn-primary">Edit</a>
+        </div>
+        <div class="col-sm-2">
+          <a routerLink="../../" class="btn btn-sm btn-secondary">Cancelar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-body">
+      
+      <!-- Linha de data de lançamento -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>Name:</strong>
+        </div>
+        <div class="col-sm-4 text-start">
+          {{ product?.name }}
+        </div>
+      </div>
+          
+
+      <!-- Botões de ação -->
+      <div class="row mt-4">
+        <div class="col-sm-2 offset-sm-2">
+          <button (click)="OpenDialog(product.id)" class="btn btn-sm btn-danger" [disabled]="product?.isDeleting">
+            <span *ngIf="product?.isDeleting" class="spinner-border spinner-border-sm"></span>
+            <span *ngIf="!product?.isDeleting">Delete</span>
+          </button>
+        </div>
+        <div class="col-sm-2">
+          <a routerLink="../../edit/{{ product?.id }}" class="btn btn-sm btn-primary">Edit</a>
+        </div>
+        <div class="col-sm-2">
+          <a routerLink="../../" class="btn btn-sm btn-secondary">Cancelar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,200 @@
+<h1 *ngIf="isAddMode">Lançar Contas a Pagar</h1>
+<h1 *ngIf="!isAddMode">Editar Lançamento</h1>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+              <label for="DtEmissao">Dt.Emissão</label>
+              <input type="date" formControlName="dt_emissao" class="form-control"
+                              [ngClass]="{ 'is-invalid': submitted && f.dt_emissao.errors }" />
+                  <div *ngIf="submitted && f.dt_emissao.errors" class="invalid-feedback">
+                 <div *ngIf="f.dt_emissao.errors.required">Dt.Emissão é obrigatório</div>
+              </div>
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+              <label for="DtVencimento">Dt.Vencimento</label>
+              <input type="date" formControlName="dt_vencimento" class="form-control"
+                              [ngClass]="{ 'is-invalid': submitted && f.dt_vencimento.errors }" />
+                  <div *ngIf="submitted && f.dt_vencimento.errors" class="invalid-feedback">
+                 <div *ngIf="f.dt_vencimento.errors.required">Dt.Vencimento é obrigatório</div>
+              </div>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="conta" class="control-label">Conta</label>
+            <select  formControlName="conta" class="form-control" id="conta" [ngClass]="{ 'is-invalid': submitted && f.conta.errors }">
+              <option *ngFor="let conta of contas"[value]="conta.codigo">{{conta.descricao}}</option>
+            </select>
+            <div *ngIf="submitted && f.conta.errors" class="invalid-feedback">
+                <div *ngIf="f.conta.errors.required">Conta é obrigatório</div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="Categoria" class="control-label">Categoria</label>
+            <select  formControlName="categoria" class="form-control" id="categoria"
+                [ngClass]="{ 'is-invalid': submitted && f.categoria.errors }">
+              <option *ngFor="let categoria of categorias"[value]="categoria.codigo">{{categoria.descricao}}</option>
+
+            <div *ngIf="submitted && f.categoria.errors" class="invalid-feedback">
+                <div *ngIf="f.categoria.errors.required">Categoria é obrigatório</div>
+            </div>
+         </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="cod_sub_categoria" class="control-label">Sub-Categorias</label>
+            <select  formControlName="cod_sub_categoria" class="form-control" id="cod_sub_categoria" [ngClass]="{ 'is-invalid': submitted && f.cod_sub_categoria.errors }">
+              <option *ngFor="let subcategoria of subcategorias "[value]="subcategoria.subgrupo">{{subcategoria.descricao}}</option>
+
+
+         </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+         <div class="form-group col-sm">
+            <label for="Observacao">Descrição</label>
+            <input type="text" formControlName="observacao" class="form-control"
+            [ngClass]="{ 'is-invalid': submitted && f.observacao.errors }" />
+            <div *ngIf="submitted && f.observacao.errors" class="invalid-feedback">
+                <div *ngIf="f.observacao.errors.required">Descrição é obrigatório</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="condicao_pagamento" class="control-label">Condição de Pagamento</label>
+            <select  formControlName="condicao_pagamento" class="form-control" id="condicao_pagamento">
+              <option *ngFor="let condpgto of condPagtos"[value]="condpgto.codigo">{{condpgto.descricao}}</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="tp_documento" class="control-label">Tipo de Documento</label>
+            <select  formControlName="tp_documento" class="form-control" id="tp_documento">
+              <option *ngFor="let tipodedocumento of tipodedocumentos"[value]="tipodedocumento.codigo">{{tipodedocumento.descricao}}</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="cartao" class="control-label">Cartão</label>
+            <select  formControlName="cartao" class="form-control" id="cartao">
+              <option *ngFor="let cartoes of cartoes"[value]="cartoes.codigo">{{cartoes.descricao}}</option>
+            </select>
+        </div>
+    </div>
+
+    <div *ngIf="(isAddMode); then thenBlockParcela else elseBlockParcela"></div>
+    <ng-template #thenBlockParcela>
+      <div class="form-row">
+         <label>
+           <input type="checkbox" formControlName="repetirValores"   /> Repetir todos valores
+         </label>
+      </div>
+
+      <div class="form-row col-sm-4">
+          <div class="form-group ">
+            <label for="valor">Valor</label>
+            <input currencyMask formControlName="valor" class="form-control"
+                                 [ngClass]="{ 'is-invalid': submitted && f.valor.errors }"
+                                 [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }">
+
+                 <div *ngIf="submitted && f.valor.errors" class="invalid-feedback">
+                  <div *ngIf="f.valor.errors.required">Valor é obrigatório</div>
+
+           </div>
+
+          <div class="form-group">
+            <label for="valor">Parcela</label>
+            <input type="number" formControlName="parcela" class="form-control" (ngModelChange)="CriarParcelas($event)">
+          </div>
+
+
+       </div>
+       </div>
+       <div class="form-row col-sm">
+      <table class="table table-striped table-xs table-sm-2">
+        <thead>
+            <tr>
+                <th style="width: 10%">Dt.vencto</th>
+                <th style="width: 25%">Valor</th>
+                <th style="width: 10%"></th>
+             </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let parcela of parcelas ; let i = index ">
+
+                <td>
+                  <input type="date" [(ngModel)]="parcela.dt_vencimento" class="form-control"
+                        name="dtVencimento{{ i }}" [ngModelOptions]="{standalone: true}"
+                        />
+                </td>
+                <td><input
+                  currencyMask
+                  [(ngModel)]="parcela.valor"
+                  name="valor{{ i }}"
+                  class="form-control form-control-sm"
+                  [ngModelOptions]="{standalone: true}"
+                  [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }"
+                /></td>
+                <td></td>
+
+
+            </tr>
+        </tbody>
+
+    </table>
+       </div>
+    </ng-template>
+    <ng-template #elseBlockParcela>
+      <div class="form-group ">
+        <label for="valor">Valor</label>
+        <input currencyMask formControlName="valor" class="form-control"
+                             [ngClass]="{ 'is-invalid': submitted && f.valor.errors }"
+                             [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }">
+
+             <div *ngIf="submitted && f.valor.errors" class="invalid-feedback">
+              <div *ngIf="f.valor.errors.required">Valor é obrigatório</div>
+
+       </div>
+      </div>
+    </ng-template>
+    <br>
+    <br>
+    <div class="form-row">
+        <div class="form-group">
+          <button [disabled]="loading" class="btn btn-primary">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+            Confirmar
+          </button>
+
+          <div *ngIf="(isAddMode); then thenBlock2 else elseBlock2"></div>
+
+          <ng-template #thenBlock2>
+            <a routerLink="/caixa" class="btn btn-link">Cancelar</a>
+          </ng-template>
+          <ng-template #elseBlock2>
+            <a routerLink="/apagar/detail/{{id}}" class="btn btn-link">Cancelar</a>
+          </ng-template>
+        </div>
+    </div>
+
+</form>

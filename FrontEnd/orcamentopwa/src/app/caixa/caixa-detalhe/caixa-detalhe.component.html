@@ -1,0 +1,82 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-body">
+      
+      <!-- Linha de data de lançamento -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>Dt. Lancto:</strong>
+        </div>
+        <div class="col-sm-4 text-start">
+          {{ caixa?.dt_lancto | date: 'dd/MM/yyyy' }}
+        </div>
+      </div>
+
+      <!-- Linha de histórico -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>Histórico:</strong>
+        </div>
+        <div class="col-sm-8 text-start espaco-no-texto">
+          {{ caixa?.historico }}
+        </div>
+      </div>
+
+      <!-- Linha de categoria -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>Categoria:</strong>
+        </div>
+        <div class="col-sm-4 text-start espaco-no-texto">
+          {{ categoria?.descricao }}
+        </div>
+      </div>
+
+      <!-- Linha de subcategoria -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>Sub-Categoria:</strong>
+        </div>
+        <div class="col-sm-4 text-start espaco-no-texto">
+          {{ subcategoria?.descricao }}
+        </div>
+      </div>
+
+      <!-- Linha de valor -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>Valor:</strong>
+        </div>
+        <div class="col-sm-4 text-start espaco-no-texto">
+          {{ caixa?.valor }}
+        </div>
+      </div>
+
+      <!-- Linha de operação -->
+      <div class="row mb-3">
+        <div class="col-sm-2 text-end">
+          <strong>Operação:</strong>
+        </div>
+        <div class="col-sm-4 text-start espaco-no-texto">
+          {{ caixa?.operacao === 'D' ? 'Débito' : (caixa?.operacao === 'C' ? 'Crédito' : '') }}
+        </div>
+      </div>
+
+      <!-- Botões de ação -->
+      <div class="row mt-4">
+        <div class="col-sm-2 offset-sm-2">
+          <button (click)="OpenDialog(caixa.codigo)" class="btn btn-sm btn-danger" [disabled]="caixa?.isDeleting">
+            <span *ngIf="caixa?.isDeleting" class="spinner-border spinner-border-sm"></span>
+            <span *ngIf="!caixa?.isDeleting">Excluir</span>
+          </button>
+        </div>
+        <div class="col-sm-2">
+          <a routerLink="../../edit/{{ caixa?.codigo }}" class="btn btn-sm btn-primary">Editar</a>
+        </div>
+        <div class="col-sm-2">
+          <a routerLink="../../" class="btn btn-sm btn-secondary">Cancelar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+.search-table {
+  padding: 10px;
+}
+
+.search-box {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .search-box {
+    grid-template-columns: repeat(5, 1fr); /* 5 colunas no desktop (conta, data ini, data fim, cartao, botao) */
+    align-items: end;
+  }
+}

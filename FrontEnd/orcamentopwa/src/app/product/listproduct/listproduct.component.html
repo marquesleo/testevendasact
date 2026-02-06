@@ -1,0 +1,16 @@
+<h1>Products</h1>
+<a routerLink="add" class="btn btn-xs btn-success" style="margin-right: 10px;">+ Add</a>
+
+ <mat-tab-group>
+  <mat-tab label="Products">
+ <app-table
+      [data]="products"
+      [columns]="[
+        { header: 'Name', field: 'name', width: '50%' }]"
+      [busy]="busy"
+      [currentPage]="paginaAtual"
+      [itemsPerPage]="15"
+    ></app-table>
+  </mat-tab>
+ </mat-tab-group>
+

@@ -1,0 +1,103 @@
+<h1 *ngIf="isAddMode">Lançar Caixa</h1>
+<h1 *ngIf="!isAddMode">Editar Lançamento</h1>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="conta" class="control-label">Conta</label>
+            <select  formControlName="conta" class="form-control" id="conta" [ngClass]="{ 'is-invalid': submitted && f.conta.errors }">
+              <option *ngFor="let conta of contas"[value]="conta.codigo">{{conta.descricao}}</option>
+
+            <div *ngIf="submitted && f.conta.errors" class="invalid-feedback">
+                <div *ngIf="f.conta.errors.required">Conta é obrigatório</div>
+            </div>
+         </select>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="Categoria" class="control-label">Categoria</label>
+            <select  formControlName="categoria" class="form-control" id="categoria"
+                [ngClass]="{ 'is-invalid': submitted && f.categoria.errors }">
+              <option *ngFor="let categoria of categorias"[value]="categoria.codigo">{{categoria.descricao}}</option>
+
+            <div *ngIf="submitted && f.categoria.errors" class="invalid-feedback">
+                <div *ngIf="f.categoria.errors.required">Categoria é obrigatório</div>
+            </div>
+         </select>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="sub_categoria" class="control-label">Sub-Categorias</label>
+            <select  formControlName="sub_categoria" class="form-control" id="sub_categoria" [ngClass]="{ 'is-invalid': submitted && f.sub_categoria.errors }">
+              <option *ngFor="let subcategoria of subcategorias "[value]="subcategoria.subgrupo">{{subcategoria.descricao}}</option>
+
+
+         </select>
+        </div>
+    </div>
+    <div class="form-row">
+         <div class="form-group col-sm">
+            <label for="Observacao">Descrição</label>
+            <input type="text" formControlName="historico" class="form-control"
+            [ngClass]="{ 'is-invalid': submitted && f.historico.errors }" />
+            <div *ngIf="submitted && f.historico.errors" class="invalid-feedback">
+                <div *ngIf="f.historico.errors.required">Descrição é obrigatório</div>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-sm">
+        <label for="DtLancamento">Dt.Lançamento</label>
+         <input type="date" formControlName="dt_lancto" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.dt_lancto.errors }" />
+            <div *ngIf="submitted && f.dt_lancto.errors" class="invalid-feedback">
+           <div *ngIf="f.dt_lancto.errors.required">Dt.Lançamento é obrigatório</div>
+      </div>
+    </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-sm">
+        <label for="valor">Valor</label>
+        <input currencyMask formControlName="valor" class="form-control" 
+                 [ngClass]="{ 'is-invalid': submitted && f.valor.errors }"
+                 [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }">
+
+            <div *ngIf="submitted && f.valor.errors" class="invalid-feedback">
+            <div *ngIf="f.valor.errors.required">Valor é obrigatório</div>
+        </div>
+      </div>
+    </div>
+     <div class="form-row">
+
+        <div class="form-group col-sm">
+           <mat-radio-group formControlName="operacao" aria-label="Select an option">
+                <mat-radio-button value="C" >Crédito</mat-radio-button>
+                <mat-radio-button value="D" checked="true">Débito</mat-radio-button>
+            </mat-radio-group>
+        </div>
+    </div>
+
+
+
+    <br>
+    <br>
+    <div class="form-group">
+        <button [disabled]="loading" class="btn btn-primary">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+            Confirmar
+        </button>
+
+        <div *ngIf="(isAddMode); then thenBlock2 else elseBlock2"></div>
+
+        <ng-template #thenBlock2>
+            <a routerLink="/caixa" class="btn btn-link">Cancelar</a>
+        </ng-template>
+        <ng-template #elseBlock2>
+            <a routerLink="/caixa/detail/{{id}}" class="btn btn-link">Cancelar</a>
+        </ng-template>
+
+
+    </div>
+</form>

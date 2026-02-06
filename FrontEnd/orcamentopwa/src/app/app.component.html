@@ -1,0 +1,78 @@
+
+<mat-toolbar color="primary">
+  <span class="fill-remaining-space">
+    <button mat-icon-button [matMenuTriggerFor]="menu" 
+                            #menuTrigger="matMenuTrigger" 
+                            (mouseover)="menuTrigger.openMenu()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu" [overlapTrigger]="false">
+    <span (mouseleave)="menuTrigger.closeMenu()">
+      <button mat-menu-item>
+        <mat-icon>home</mat-icon>
+        <span><a  routerLink="/home" routerLinkActive="active">Home</a></span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>
+     <span class="material-symbols-outlined">
+      attach_money
+     </span>
+    </mat-icon>
+   <span><a  routerLink="/branch" routerLinkActive="active">Branchs</a></span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>
+     <span class="material-symbols-outlined">
+      attach_money
+     </span>
+    </mat-icon>
+   <span><a  routerLink="/product" routerLinkActive="active">Products</a></span>
+  </button>
+   <button mat-menu-item>
+    <mat-icon>
+     <span class="material-symbols-outlined">
+      attach_money
+     </span>
+    </mat-icon>
+   <span><a  routerLink="/order" routerLinkActive="active">Order</a></span>
+  </button>
+    <button mat-menu-item>
+    <mat-icon>
+     <span class="material-symbols-outlined">
+      attach_money
+     </span>
+    </mat-icon>
+   <span><a  routerLink="/client" routerLinkActive="active">Clients</a></span>
+  </button>
+ 
+     <!--<button mat-menu-item>
+        <mat-icon>videocam</mat-icon>
+        <span>Let's talk</span>
+      </button>-->
+      <button mat-menu-item>
+        <mat-icon>exit_to_app</mat-icon>
+        <span><a (click)="logout()">Logout</a></span>
+      </button>
+  </span>
+  </mat-menu>
+  </span>
+  <span class="fill-remaining-space">Vendas</span>
+</mat-toolbar>
+<!--<nav class="navbar navbar-expand navbar-dark bg-dark" *ngIf="user">
+  <div class="navbar-nav">
+      <a class="nav-item nav-link" routerLink="/" routerLinkActive="active" 
+                                                  [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a class="nav-item nav-link" routerLink="/LancarCaixa" routerLinkActive="active"
+                                   [routerLinkActiveOptions]="{exact: true}">Lançar Caixa</a>
+     
+      <a class="nav-item nav-link" (click)="logout()">Logout</a>
+  </div>
+</nav>-->
+
+<!-- main app container -->
+<div class="app-container" [ngClass]="{ 'bg-light': user }">
+  <alert></alert>
+  <router-outlet></router-outlet>
+</div>
+
+<!-- credits -->

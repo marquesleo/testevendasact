@@ -1,0 +1,17 @@
+<h1>Branchs</h1>
+<a routerLink="add" class="btn btn-xs btn-success" style="margin-right: 10px;">+ Add</a>
+
+
+ <mat-tab-group>
+  <mat-tab label="Branchs">
+ <app-table
+      [data]="branchs"
+      [columns]="[
+        { header: 'Name', field: 'name', width: '100%' },
+       ]"
+      [busy]="busy"
+      [currentPage]="paginaAtual"
+      [itemsPerPage]="15"
+    ></app-table>
+  </mat-tab>
+ </mat-tab-group>

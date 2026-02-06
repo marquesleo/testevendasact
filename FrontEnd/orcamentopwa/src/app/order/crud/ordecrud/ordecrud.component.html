@@ -1,0 +1,210 @@
+<h1 *ngIf="isAddMode">Add Order</h1>
+<h1 *ngIf="!isAddMode">Update Order</h1>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+              <label for="orderDate">Order date</label>
+              <input type="date" formControlName="orderDate" class="form-control"
+                              [ngClass]="{ 'is-invalid': submitted && f.orderDate.errors }" />
+                  <div *ngIf="submitted && f.orderDate.errors" class="invalid-feedback">
+                 <div *ngIf="f.orderDate.errors.required">Order date is required</div>
+              </div> 
+        </div>
+    </div>
+    
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="clientId" class="control-label">Client</label>
+            <select  formControlName="clientId" class="form-control" id="clientId" [ngClass]="{ 'is-invalid': submitted && f.clientId.errors }">
+              <option *ngFor="let client of clients"[value]="client.id">{{client.name}}</option>
+            </select>
+            <div *ngIf="submitted && f.clientId.errors" class="invalid-feedback">
+                <div *ngIf="f.clientId.errors.required">Client is required</div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="branchId" class="control-label">Branch</label>
+            <select  formControlName="branchId" class="form-control" id="branchId"
+                [ngClass]="{ 'is-invalid': submitted && f.branchId.errors }">
+              <option *ngFor="let branch of branchs"[value]="branch.id">{{branch.name}}</option>
+
+            <div *ngIf="submitted && f.branchId.errors" class="invalid-feedback">
+                <div *ngIf="f.branchId.errors.required">Branch is required</div>
+            </div>
+         </select>
+        </div>
+    </div>
+   
+    <div class="form-row">
+         <div class="form-group col-sm">
+            <label for="sellNumber">Sell Number</label>
+            <input type="number" formControlName="sellNumber" class="form-control"
+            [ngClass]="{ 'is-invalid': submitted && f.sellNumber.errors }" />
+           
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-sm">
+            <label for="status" class="control-label">Status</label>
+            <select  formControlName="status" class="form-control" id="status">
+              <option *ngFor="let s of statusList"[value]="s.value">{{s.viewValue}}</option>
+            </select>
+        </div>
+    </div>
+  
+    <!-- ITENS DO PEDIDO -->
+<div class="form-row align-items-end">
+
+  <!-- PRODUCT -->
+  <div class="form-group col-sm-4">
+    <label for="productId">Product</label>
+    <select
+      formControlName="productId"
+      class="form-control"
+      id="productId"
+      [ngClass]="{ 'is-invalid': submitted && f.productId.errors }"
+    >
+      <option *ngFor="let product of products" [value]="product.id">
+        {{ product.name }}
+      </option>
+    </select>
+  </div>
+
+  <!-- QUANTITY -->
+  <div class="form-group col-sm-2">
+    <label for="quantity">Qtd</label>
+    <input
+      type="number"
+      formControlName="quantity"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.quantity.errors }"
+    />
+  </div>
+
+  <!-- PRICE -->
+  <div class="form-group col-sm-2">
+    <label for="price">Price</label>
+    <input
+      currencyMask
+      formControlName="price"
+      class="form-control"
+      [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }"
+    />
+  </div>
+
+  <!-- DISCOUNT -->
+  <div class="form-group col-sm-2">
+    <label for="discount">Discount</label>
+    <input
+      type="number"
+      formControlName="discount"
+      class="form-control"
+       [ngClass]="{ 'is-invalid': submitted && f.quantity.errors }"
+    />
+  </div>
+
+  <!-- ADD BUTTON -->
+  <div class="form-group col-sm-2">
+    <button
+      type="button"
+      class="btn btn-success btn-block"
+      (click)="addItem()"
+    >
+      Add
+    </button>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="table-responsive mt-3">
+  <table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th style="width: 10%">Quantity</th>
+        <th style="width: 15%">Value</th>
+        <th style="width: 15%">Discount</th>
+        <th style="width: 15%">Total</th>
+        <th style="width: 10%"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of itemOrders; let i = index">
+        <td>{{ item.productName }}</td>
+
+        <td>
+          <input
+            type="number"
+            [(ngModel)]="item.quantity"
+            class="form-control form-control-sm"
+            name="quantity{{ i }}"
+            [ngModelOptions]="{ standalone: true }"
+          />
+        </td>
+
+        <td>
+          <input
+            currencyMask
+            [(ngModel)]="item.price"
+            class="form-control form-control-sm"
+            [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }"
+            [ngModelOptions]="{ standalone: true }"
+          />
+        </td>
+
+        <td>
+          <input
+            type="number"
+            [(ngModel)]="item.discount"
+            class="form-control form-control-sm"
+          
+            [ngModelOptions]="{ standalone: true }"
+          />
+        </td>
+
+        <td>{{ item.total  }}</td>
+
+        <td>
+          <button
+            type="button"
+            class="btn btn-danger btn-sm"
+            (click)="removeItem(i)"
+          >
+            Remove
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+    
+   
+    <br>
+    <br>
+    <div class="form-row">
+        <div class="form-group">
+          <button [disabled]="loading" class="btn btn-primary">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+            Confirm
+
+          </button>
+
+          <div *ngIf="(isAddMode); then thenBlock2 else elseBlock2"></div>
+
+          <ng-template #thenBlock2>
+            <a routerLink="/order" class="btn btn-link">Cancel</a>
+          </ng-template>
+          <ng-template #elseBlock2>
+            <a routerLink="/order/detail/{{id}}" class="btn btn-link">Cancel</a>
+          </ng-template>
+        </div>
+    </div>
+</form>

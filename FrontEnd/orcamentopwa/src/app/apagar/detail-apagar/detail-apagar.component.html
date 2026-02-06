@@ -1,0 +1,89 @@
+<div class="container">
+  <!-- Observação -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2">
+      <strong>Observação:</strong>
+    </div>
+    <div class="col-12 col-md-10 espaco-no-texto">
+      {{ apagar?.observacao }}
+    </div>
+  </div>
+
+  <!-- Valor -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2">
+      <strong>Valor:</strong>
+    </div>
+    <div class="col-12 col-md-10 espaco-no-texto">
+      {{ apagar?.valor }}
+    </div>
+  </div>
+
+  <!-- Dt. Vencimento -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2">
+      <strong>Dt. Vencimento:</strong>
+    </div>
+    <div class="col-12 col-md-10 espaco-no-texto">
+      {{ apagar?.dt_vencimento | date: 'dd/MM/yyyy' }}
+    </div>
+  </div>
+
+  <!-- Dt. Emissão -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2">
+      <strong>Dt. Emissão:</strong>
+    </div>
+    <div class="col-12 col-md-10 espaco-no-texto">
+      {{ apagar?.dt_emissao | date: 'dd/MM/yyyy' }}
+    </div>
+  </div>
+
+  <!-- Categoria -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2">
+      <strong>Categoria:</strong>
+    </div>
+    <div class="col-12 col-md-10 espaco-no-texto">
+      {{ categoria?.descricao }}
+    </div>
+  </div>
+
+  <!-- Sub-Categoria -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2">
+      <strong>Sub-Categoria:</strong>
+    </div>
+    <div class="col-12 col-md-10 espaco-no-texto">
+      {{ subcategoria?.descricao }}
+    </div>
+  </div>
+
+  <!-- Ações -->
+  <div class="row mb-3">
+    <div class="col-6 col-md-2 mb-2">
+      <button (click)="OpenDialog(apagar.codigo)" class="btn btn-sm btn-danger w-100" [disabled]="apagar?.isDeleting">
+        <span *ngIf="apagar?.isDeleting" class="spinner-border spinner-border-sm"></span>
+        <span *ngIf="!apagar?.isDeleting">Excluir</span>
+      </button>
+    </div>
+
+    <ng-container *ngIf="apagar?.situacao == 'AP'; else elseBlock">
+      <div class="col-6 col-md-2 mb-2">
+        <a [routerLink]="['../../baixa', apagar?.codigo]" class="btn btn-sm btn-primary w-100">Baixar</a>
+      </div>
+    </ng-container>
+    <ng-template #elseBlock>
+      <div class="col-6 col-md-2 mb-2">
+        <a [routerLink]="['../../desfazer', apagar?.codigo]" class="btn btn-sm btn-primary w-100">Desfazer Pagamento</a>
+      </div>
+    </ng-template>
+
+    <div class="col-6 col-md-2 mb-2">
+      <a [routerLink]="['../../edit', apagar?.codigo]" class="btn btn-sm btn-primary w-100">Editar</a>
+    </div>
+    <div class="col-6 col-md-2 mb-2">
+      <a [routerLink]="['../../']" class="btn btn-sm btn-secondary w-100">Cancelar</a>
+    </div>
+  </div>
+</div>

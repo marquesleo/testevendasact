@@ -1,0 +1,126 @@
+
+<div class="container-fluid py-2">
+  <div class="row g-3">
+
+    <!-- Conta -->
+    <div class="col-12 col-md-2">
+      <label for="conta" class="form-label d-block">Conta</label>
+      <select [(ngModel)]="contaSelecionada" class="form-select w-100" id="conta">
+        <option [ngValue]="0">SELECIONE</option>
+        <option *ngFor="let conta of contas" [value]="conta.codigo">{{ conta.descricao }}</option>
+      </select>
+    </div>
+
+    <!-- Data Inicial -->
+    <div class="col-12 col-md-2">
+      <label for="dataInicial" class="form-label d-block">Data Inicial Venc.</label>
+      <input type="date" [(ngModel)]="dataInicial" class="form-control w-100" id="dataInicial">
+    </div>
+
+    <!-- Data Final -->
+    <div class="col-12 col-md-2">
+      <label for="dataFinal" class="form-label d-block">Data Final Venc.</label>
+      <input type="date" [(ngModel)]="dataFinal" class="form-control w-100" id="dataFinal">
+    </div>
+
+    <!-- Cartão -->
+    <div class="col-12 col-md-2">
+      <label for="cartao" class="form-label d-block">Cartão</label>
+      <select [(ngModel)]="cartaoSelecionado" class="form-select w-100" id="cartao">
+        <option [ngValue]="0">SELECIONE</option>
+        <option *ngFor="let cartao of cartoes" [value]="cartao.codigo">{{ cartao.descricao }}</option>
+      </select>
+    </div>
+  
+    
+
+  </div>
+</div>
+<div class="row col-12 col-md-2">
+  <button class="btn btn-primary w-100" (click)="filtrar()">Filtrar</button>
+</div>
+
+
+<div class="row">
+   <div class="col-6 col-md-2  mt-3 mb-3 ">
+      <strong>Total:</strong> {{ total | currency:'BRL':'symbol':'1.2-2':'pt' }}
+  </div>
+
+</div>
+
+
+
+<div *ngIf="total > 0" class="row">
+  <div  class="col-6">
+
+    <button class="btn btn-success" (click)="inverterMarcacao()">
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-clockwise" viewBox="0 0 16 16">
+    <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+    <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/>
+       
+    </svg>
+     Inverter Marcação
+    </button>
+  </div>
+</div>
+
+
+ <mat-tab-group>
+  <mat-tab label="Baixa em lote">
+ 
+  
+
+
+ <app-table
+      [data]="contasAPagar"
+      [habilitaDetalhe]="false"
+      [columns]="[
+        { header: '', field: 'selecionada', width: '5%', pipe: 'boolean' },
+        { header: 'Dt.Vencimento', field: 'dt_vencimento', width: '5%', pipe: 'date', pipeArgs: 'dd/MM/yyyy' },
+        { header: 'Histórico', field: 'observacao', width: '20%' },
+        { header: 'Cartão', field: 'desc_cartao', width: '15%' },
+        { header: 'Categoria', field: 'desc_categoria', width: '15%' },
+        { header: 'Sub-Categoria', field: 'desc_subgrupo', width: '15%' },
+        { header: 'valor', field: 'valor', width: '10%',pipe: 'currency', pipeArgs: ['BRL', 'symbol', '1.2-2']  }
+      ]"
+      [busy]="busy"
+      [currentPage]="paginaAtual"
+      [itemsPerPage]="20"
+    ></app-table>
+  </mat-tab>
+ </mat-tab-group>
+
+
+
+  
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div *ngIf="total > 0" class="container-fluid py-2">
+ 
+
+    <div class="row g-3">
+      <div class="form-group">
+        <label for="dt_baixa">Dt. Baixa</label>
+        <input type="date"
+               formControlName="dt_baixa"
+               class="form-control"
+               [ngClass]="{ 'is-invalid': submitted && f.dt_baixa.errors }" />
+        <div *ngIf="submitted && f.dt_baixa.errors" class="invalid-feedback">
+          <div *ngIf="f.dt_baixa.errors.required">Dt.Baixa é obrigatório</div>
+        </div>
+      </div>
+    </div>
+ 
+
+
+  <div class="form-row">
+    <div class="form-group">
+      <button [disabled]="loading" class="btn btn-primary">
+        <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+        Confirmar
+      </button>
+      <a routerLink="/apagar" class="btn btn-link">Cancelar</a>
+    </div>
+  </div>
+ </div>
+</form>

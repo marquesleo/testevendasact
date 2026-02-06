@@ -1,0 +1,38 @@
+<h1 *ngIf="isAddMode">Add Branch</h1>
+<h1 *ngIf="!isAddMode">Edit Branch</h1>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  
+    <div class="form-row">
+         <div class="form-group col-sm">
+            <label for="name">Name</label>
+            <input type="text" formControlName="name" class="form-control"
+            [ngClass]="{ 'is-invalid': submitted && f.name.errors }" />
+            <div *ngIf="submitted && f.name.errors" class="invalid-feedback">
+                <div *ngIf="f.name.errors.required">Name is required</div>
+            </div>
+        </div>
+    </div>
+   
+
+
+
+    <br>
+    <br>
+    <div class="form-group">
+        <button [disabled]="loading" class="btn btn-primary">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+            Confirm
+        </button>
+
+        <div *ngIf="(isAddMode); then thenBlock2 else elseBlock2"></div>
+
+        <ng-template #thenBlock2>
+            <a routerLink="/branch" class="btn btn-link">Cancel</a>
+        </ng-template>
+        <ng-template #elseBlock2>
+            <a routerLink="/branch/detail/{{id}}" class="btn btn-link">Cancelar</a>
+        </ng-template>
+
+
+    </div>
+</form>

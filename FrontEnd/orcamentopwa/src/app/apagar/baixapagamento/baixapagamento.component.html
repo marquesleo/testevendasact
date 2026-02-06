@@ -1,0 +1,74 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+<div class="container">
+  <!-- Observação -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2"><strong>Observação:</strong></div>
+    <div class="col-12 col-md-10 espaco-no-texto">{{ apagar?.observacao }}</div>
+  </div>
+
+  <!-- Dt. Vencimento -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2"><strong>Dt. Vencimento:</strong></div>
+    <div class="col-12 col-md-10 espaco-no-texto">{{ apagar?.dt_vencimento | date: 'dd/MM/yyyy' }}</div>
+  </div>
+
+  <!-- Dt. Emissão -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2"><strong>Dt. Emissão:</strong></div>
+    <div class="col-12 col-md-10 espaco-no-texto">{{ apagar?.dt_emissao | date: 'dd/MM/yyyy' }}</div>
+  </div>
+
+  <!-- Categoria -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2"><strong>Categoria:</strong></div>
+    <div class="col-12 col-md-10 espaco-no-texto">{{ categoria?.descricao }}</div>
+  </div>
+
+  <!-- Sub-Categoria -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-2"><strong>Sub-Categoria:</strong></div>
+    <div class="col-12 col-md-10 espaco-no-texto">{{ subcategoria?.descricao }}</div>
+  </div>
+
+  <!-- Formulário: Valor e Dt. Baixa -->
+  <div class="row mb-3">
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label for="valor">Valor</label>
+        <input currencyMask formControlName="valor" class="form-control"
+                             [ngClass]="{ 'is-invalid': submitted && f.valor.errors }"
+                             [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }">
+        <div *ngIf="submitted && f.valor.errors" class="invalid-feedback">
+          <div *ngIf="f.valor.errors.required">Valor é obrigatório</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label for="dt_baixa">Dt. Baixa</label>
+        <input type="date"
+               formControlName="dt_baixa"
+               class="form-control"
+               [ngClass]="{ 'is-invalid': submitted && f.dt_baixa.errors }" />
+        <div *ngIf="submitted && f.dt_baixa.errors" class="invalid-feedback">
+          <div *ngIf="f.dt_baixa.errors.required">Dt.Baixa é obrigatório</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   <div class="form-row">
+        <div class="form-group">
+          <button [disabled]="loading" class="btn btn-primary">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+            Confirmar
+          </button>
+          <a routerLink="/apagar" class="btn btn-link">Cancelar</a>
+       
+        </div>
+    </div>
+ 
+</div>
+</form>

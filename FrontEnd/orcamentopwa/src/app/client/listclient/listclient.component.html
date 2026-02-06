@@ -1,0 +1,21 @@
+<h1>Clients</h1>
+<a routerLink="add" class="btn btn-xs btn-success" style="margin-right: 10px;">+ Add</a>
+
+
+ <mat-tab-group>
+  <mat-tab label="Clients">
+ <app-table
+      [data]="clients"
+      [columns]="[
+        { header: 'Name', field: 'name', width: '20%' },
+        { header: 'CPF', field: 'cpf', width: '10%' },
+        { header: 'E-mail', field: 'email', width: '20%' },
+        { header: 'Phone', field: 'phone', width: '20%' },
+]"
+      [busy]="busy"
+      [currentPage]="paginaAtual"
+      [itemsPerPage]="15"
+    ></app-table>
+  </mat-tab>
+ </mat-tab-group>
+

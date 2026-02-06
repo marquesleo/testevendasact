@@ -1,0 +1,59 @@
+<h1>Contas a Pagar</h1>
+<a routerLink="add" class="btn btn-xs btn-success" style="margin-right: 10px;">+ Lançamento</a>
+<a routerLink="baixaremlote" class="btn btn-xs btn-primary">+ Baixar Contas a Pagar em Lote</a>
+<div class="search-table">
+    <div class="search-box">
+
+            <label for="conta" class="control-label">Conta</label>
+            <select  [(ngModel)]="contaSelecionada"  class="form-control" id="conta" >
+                <option [ngValue]="0">SELECIONE</option>
+                <option *ngFor="let conta of contas" [value]="conta.codigo">{{conta.descricao}}</option>
+           </select>
+
+    </div>
+
+</div>
+
+<!-- Tab Page -->
+<mat-tab-group>
+  <mat-tab label="Contas a Pagar">
+    <div>
+
+      <button (click)="efetuarConsultaContasAPagar()" class="btn btn-primary">Filtrar</button>
+      <app-table
+      [data]="contasAPagar"
+      [columns]="[
+        { header: 'Dt.Emissão', field: 'dt_emissao', width: '5%', pipe: 'date', pipeArgs: 'dd/MM/yyyy' },
+        { header: 'Dt.Vencimento', field: 'dt_vencimento', width: '5%', pipe: 'date', pipeArgs: 'dd/MM/yyyy' },
+        { header: 'Categoria', field: 'desc_categoria', width: '15%' },
+        { header: 'Sub-Categoria', field: 'desc_subgrupo', width: '15%' },
+        { header: 'Obs', field: 'observacao', width: '20%' },
+        { header: 'Valor', field: 'valor', width: '10%',pipe: 'currency', pipeArgs: ['BRL', 'symbol', '1.2-2']  }
+      ]"
+      [busy]="busy"
+      [currentPage]="paginaAtual"
+      [itemsPerPage]="15"
+    ></app-table>
+    </div>
+  </mat-tab>
+  <mat-tab label="Contas Pagas">
+    <div>
+
+      <button (click)="efetuarConsultaContasPagas()" class="btn btn-primary">Filtrar</button>
+      <app-table
+      [data]="contasPagas"
+      [columns]="[
+        { header: 'Dt.Baixa', field: 'dt_baixa', width: '5%', pipe: 'date', pipeArgs: 'dd/MM/yyyy' },
+        { header: 'Dt.Vencimento', field: 'dt_vencimento', width: '5%', pipe: 'date', pipeArgs: 'dd/MM/yyyy' },
+        { header: 'Categoria', field: 'desc_categoria', width: '15%' },
+        { header: 'Sub-Categoria', field: 'desc_subgrupo', width: '15%' },
+        { header: 'Obs', field: 'observacao', width: '20%' },
+        { header: 'Valor', field: 'valor', width: '10%',pipe: 'currency', pipeArgs: ['BRL', 'symbol', '1.2-2']  } 
+      ]"
+      [busy]="busy"
+      [currentPage]="paginaAtual"
+      [itemsPerPage]="15"
+    ></app-table>
+    </div>
+  </mat-tab>
+</mat-tab-group>
